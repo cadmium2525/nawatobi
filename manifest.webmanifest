@@ -1,0 +1,16 @@
+{
+  "name": "爆なわ!! - 3D大縄跳び",
+  "short_name": "爆なわ",
+  "description": "タップだけの3D大縄跳び。キミは何回跳べる?",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#ffd400",
+  "theme_color": "#1f7fe6",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

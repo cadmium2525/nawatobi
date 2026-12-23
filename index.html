@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>爆なわ!! - 3D大縄跳び</title>
+<meta name="claude:search" content="スマホ向けの3D大縄跳びゲーム。NPCの2人が回す縄をタップでジャンプし、何回跳べるかを競う。二重跳びやダブルダッチなどの特殊技が混ざり、校庭から夏祭り、宇宙へとステージが変わる。A one-tap 3D jump rope rhythm arcade game with toy-like characters.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="タップだけの3D大縄跳び。どんどん速くなる縄、二重跳び、ダブルダッチ、そして校庭は宇宙へ。キミは何回跳べる?">
+<meta name="theme-color" content="#1f7fe6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="爆なわ!! キミは何回跳べる?">
+<meta property="og:description" content="タップだけの3D大縄跳び。30秒で遊べて、校庭ごと宇宙へ飛んでいく。">
+<meta property="og:image" content="https://cadmium2525.github.io/nawatobi/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="爆なわ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="loading">
+<canvas id="gl" aria-label="縄跳びゲームの画面"></canvas>
+
+<div id="hud">
+  <div class="top">
+    <div class="best"><small id="bestLabel">ベスト</small><b id="bestVal">0</b></div>
+    <div class="goal"><span id="goalText"></span><i><u id="goalBar"></u></i></div>
+    <button id="btnPause" class="icon" aria-label="一時停止"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  </div>
+  <div id="banner"><b></b><span></span></div>
+  <div id="stageName"></div>
+  <div id="pops"></div>
+  <div id="ready"></div>
+  <div id="tapHint">タップ!</div>
+</div>
+<div id="word"></div>
+<svg id="crack" viewBox="0 0 400 400" aria-hidden="true"></svg>
+
+<section id="title">
+  <div class="logo" aria-label="爆なわ">
+    <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <h1><span>爆</span><span>な</span><span>わ</span><span>!!</span></h1>
+    <p>タップだけの3D大縄跳び</p>
+  </div>
+  <div class="bottom">
+    <div id="challenge" hidden></div>
+    <button id="btnStart" class="big">スタート</button>
+    <div class="row">
+      <button id="btnSkins" class="sub">キャラ</button>
+      <button id="btnMute" class="sub" aria-pressed="false">音 あり</button>
+    </div>
+    <p id="titleBest"></p>
+  </div>
+</section>
+
+<section id="result">
+  <div class="card">
+    <div id="newRecord">自己ベスト更新!!</div>
+    <div class="score"><b id="rCount">0</b><span>回</span></div>
+    <div id="rRank"></div>
+    <p id="rNext"></p>
+    <div id="rUnlock"><span></span><i><u></u></i></div>
+    <button id="btnRetry" class="big">もういっかい!</button>
+    <div class="row">
+      <button id="btnShare" class="sub pink">シェア</button>
+      <button id="btnVideo" class="sub">リプレイ動画</button>
+      <button id="btnHome" class="sub">タイトル</button>
+    </div>
+  </div>
+</section>
+
+<section id="pause">
+  <div class="sheet"><h2>ひと休み</h2>
+    <button id="btnResume" class="big">つづける</button>
+    <div class="row"><button id="btnMute2" class="sub">音 あり</button><button id="btnQuit" class="sub">やめる</button></div>
+  </div>
+</section>
+
+<section id="skins">
+  <div class="sheet"><h2>キャラを選ぶ</h2><p id="skinTotal"></p><div id="skinList"></div>
+    <button id="btnSkinsClose" class="big">これで跳ぶ</button></div>
+</section>
+
+<section id="share">
+  <div class="sheet"><h2 id="shareTitle">シェア</h2>
+    <div id="shareMedia"></div>
+    <p id="shareNote"></p>
+    <button id="btnShareGo" class="big">シェアする</button>
+    <div class="row" id="shareLinks"></div>
+    <button id="btnShareClose" class="sub">とじる</button></div>
+</section>
+
+<div id="rec"><i></i><span>リプレイを録画中</span></div>
+<div id="loading"><b>爆なわ</b><i><u></u></i></div>
+<noscript>このゲームを遊ぶにはJavaScriptを有効にしてください。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
