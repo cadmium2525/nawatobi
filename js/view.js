@@ -1,7 +1,7 @@
 // Sim の状態とイベントを3Dの絵にする。ゲームの判定には一切関与しない。
 import * as THREE from '../vendor/three.js';
 import { World } from './world.js';
-import { Rope, HALF } from './rope.js';
+import { Rope, HALF, CRANK, AXIS_Y } from './rope.js';
 import { makePlayer, makeNPC, FACE, HIP } from './characters.js';
 import { Particles, Rings, BigCount, SP } from './fx.js';
 import { Post } from './post.js';
@@ -857,6 +857,39 @@ export class View {
   headScreen() {
     const v = V(0, 2.12, 0).project(this.camera);
     return [v.x * 0.5 + 0.5, 0.5 - v.y * 0.5];
+  }
+
+  /**
+   * 遊んでいる間に縄が通る範囲の、画面上の上端と下端(0〜1)。文字をこの外に置いて縄を隠さないために使う。
+   * カメラは揺れたり寄ったりするので、動く幅の端どうしで一番広い値をとる。
+   */
+  ropeSpan() {
+    const { aspect } = this.camera;
+    const tall = aspect < 0.8;
+    const cam = this.camera.clone();
+    const p = V();
+    let top = 1;
+    let bottom = 0;
+    for (const half of [1.52, 1.64]) for (const az of [-0.17, 0.12, 0.41]) for (const el of half > 1.6 ? [0.14, 0.18] : [0.11, 0.15]) {
+      const fov = tall ? 48 : 40;
+      const tan = Math.tan((fov * PI) / 360);
+      const d = Math.max(half / (tan * aspect), (half * 1.55) / tan) + 0.35;
+      const ty = tall ? 1.62 : 1.75;
+      cam.position.set(-0.13 + Math.sin(az) * Math.cos(el) * d, ty + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
+      cam.lookAt(-0.13, ty, 0);
+      cam.fov = fov - 1.5;
+      cam.updateProjectionMatrix();
+      cam.updateMatrixWorld();
+      for (let i = 1; i < 12; i++) for (let j = 0; j < 24; j++) {
+        const r = CRANK + 0.8 * Math.sin((PI * i) / 12) ** 0.72;
+        const a = (j / 24) * TAU;
+        p.set(HALF * (i / 6 - 1), Math.max(0, AXIS_Y - Math.cos(a) * r), -Math.sin(a) * r).project(cam);
+        const y = 0.5 - p.y * 0.5;
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+      }
+    }
+    return [top, bottom];
   }
 
   /** 転んだプレイヤーの画面座標(0〜1)。シェア画像の切り抜きに使う */

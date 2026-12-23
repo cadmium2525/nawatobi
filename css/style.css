@@ -34,13 +34,15 @@ h1,h2,p{margin:0}
 .icon{pointer-events:auto;width:46px;height:46px;border-radius:15px;background:rgba(27,19,64,.72);padding:9px}
 .icon svg{fill:#fff;display:block}
 
-#banner{position:absolute;left:0;right:0;top:73%;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateX(-60%) skewX(-8deg);--c:#fff}
-#banner b{font:400 clamp(30px,9.4vw,50px)/1.05 var(--disp);color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;background:linear-gradient(90deg,transparent,var(--c) 12% 88%,transparent);padding:7px 60px 9px;white-space:nowrap}
-#banner span{margin-top:-3px;background:var(--ink);color:#fff;padding:4px 18px 5px;border-radius:0 0 12px 12px;font-size:clamp(15px,4.2vw,20px);white-space:nowrap}
-#banner.on{opacity:1;transform:none;transition:transform .22s cubic-bezier(.2,1.5,.4,1),opacity .1s}
-#banner.off{opacity:0;transform:translateX(60%) skewX(-8deg);transition:transform .18s ease-in,opacity .18s}
+/* 技名とタップの合図は #lane(縄が通る範囲より下の空き)に置く。--rope-top/bottom は main.js の layout() が入れる */
+#lane{position:absolute;left:10px;right:10px;top:calc(var(--rope-bottom,72%) + 2px);bottom:calc(5px + var(--sb));container-type:size;display:flex;flex-direction:column;align-items:center}
+#banner{--c:#fff;--n:clamp(22px,min(25cqh,9.6cqw),44px);flex:none;display:flex;flex-direction:column;align-items:center;background:var(--ink);border-radius:16px;padding:calc(var(--n)*.2) 20px calc(var(--n)*.24);opacity:0;transform:translateY(40%) scale(.7);white-space:nowrap}
+#banner b{font:400 var(--n)/1.08 var(--disp);color:var(--c)}
+#banner span{font-size:clamp(13px,calc(var(--n)*.5),19px);line-height:1.25;color:#fff}
+#banner.on{opacity:1;transform:none;transition:transform .24s cubic-bezier(.2,1.7,.4,1),opacity .08s}
+#banner.off{opacity:0;transform:scale(.8);transition:transform .16s ease-in,opacity .16s}
 
-#stageName{position:absolute;left:0;right:0;top:46%;text-align:center;font:400 clamp(40px,13vw,84px)/1 var(--disp);color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;opacity:0}
+#stageName{position:absolute;left:0;right:0;bottom:calc(100% - var(--rope-top,46%) + 4px);text-align:center;font:400 clamp(34px,min(12vw,9vh),76px)/1 var(--disp);color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;opacity:0}
 #stageName.go{animation:stage 1.5s cubic-bezier(.2,1,.3,1) both}
 @keyframes stage{0%{opacity:0;transform:scale(2.6) rotate(-8deg)}14%{opacity:1;transform:scale(1) rotate(-4deg)}74%{opacity:1;transform:scale(1.05) rotate(-4deg)}100%{opacity:0;transform:scale(1.2) rotate(-4deg) translateY(-30px)}}
 
@@ -51,9 +53,10 @@ h1,h2,p{margin:0}
 #ready{position:absolute;left:0;right:0;top:26%;text-align:center;font:400 clamp(44px,15vw,92px)/1 var(--disp);color:var(--yellow);-webkit-text-stroke:13px var(--ink);paint-order:stroke fill}
 #ready.go{animation:ready .9s both}
 @keyframes ready{0%{opacity:0;transform:scale(.2)}22%{opacity:1;transform:scale(1.1)}34%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
-#tapHint{position:absolute;left:50%;bottom:calc(5% + var(--sb));transform:translateX(-50%) scale(.86);font:400 30px/1 var(--disp);background:#fff;color:var(--ink);border:4px solid var(--ink);padding:12px 28px;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .15s,transform .1s,background .06s}
+#tapHint{flex:none;margin-top:clamp(4px,7cqh,22px);transform:scale(.92);font:400 clamp(20px,20cqh,30px)/1 var(--disp);background:#fff;color:var(--ink);border:4px solid var(--ink);padding:.36em .95em;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .15s,transform .1s,background .06s}
 #tapHint.show{opacity:.92}
-#tapHint.now{background:var(--yellow);transform:translateX(-50%) scale(1.16)}
+#tapHint.now{background:var(--yellow);transform:scale(1.08)}
+@container (max-height:150px){#banner{--n:clamp(20px,6.6cqw,28px);flex-direction:row;gap:12px;padding:5px 14px 6px}#banner span{font-size:13px}#tapHint{font-size:20px}}
 
 /* ── 失敗 ── */
 #word{position:fixed;left:50%;top:30%;pointer-events:none;font:400 var(--fs,60px)/1 var(--disp);white-space:nowrap;color:#fff;-webkit-text-stroke:.28em var(--pink);paint-order:stroke fill;opacity:0;filter:drop-shadow(0 6px 0 var(--ink))}
@@ -130,15 +133,16 @@ h2{font:400 25px/1.2 var(--disp);margin-bottom:12px}
 #loading u{background:var(--pink)}
 body:not([data-mode=loading]) #loading{opacity:0;visibility:hidden;pointer-events:none}
 
+@media (orientation:landscape){#lane{flex-direction:row;justify-content:center;align-items:flex-start;gap:14px}#tapHint{margin:0}}
 @media (orientation:landscape) and (max-height:560px){
   #title{flex-direction:row;padding:16px calc(24px + env(safe-area-inset-right,0px)) 16px calc(24px + env(safe-area-inset-left,0px));align-items:center;gap:24px}
   .logo{width:44%}h1{font-size:min(10vw,32vh)}h1 span{-webkit-text-stroke-width:2vw}.burst{width:46vw}.bottom{width:270px}
   #result{justify-content:flex-end;align-items:center;padding:10px calc(14px + env(safe-area-inset-right,0px)) 10px 0}.card{width:350px;padding:10px 16px 12px}.score b{font-size:62px}.isBest .card{padding-top:26px}#rUnlock{margin-bottom:10px}.card .row{margin-top:12px}.big{min-height:54px}
-  #banner{top:62%}
+  #lane #banner{--n:clamp(18px,42cqh,26px);padding:3px 16px 4px}#lane #tapHint{font-size:17px;padding:.2em .9em .26em;border-width:3px}
 }
 @media (orientation:landscape) and (min-height:561px){
   #result{align-items:center;justify-content:flex-end;padding-right:6vw}
 }
 @media (max-width:350px){#skinList button{font-size:13px}.card .sub{font-size:13px;padding:0 4px}.row{gap:7px}}
-@media (max-height:640px) and (orientation:portrait){#banner{top:71%}#tapHint{bottom:calc(1.5% + var(--sb));font-size:24px;padding:9px 22px}.card{padding:10px 16px 12px}.isBest .card{padding-top:24px}.score b{font-size:64px}.big{min-height:56px}#rUnlock{margin:6px 0 10px}}
+@media (max-height:640px) and (orientation:portrait){.card{padding:10px 16px 12px}.isBest .card{padding-top:24px}.score b{font-size:64px}.big{min-height:56px}#rUnlock{margin:6px 0 10px}}
 @media (prefers-reduced-motion:reduce){h1 span,.burst,#btnStart,.isBest #newRecord{animation:none}h1 span{transform:rotate(var(--r))}}

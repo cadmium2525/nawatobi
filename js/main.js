@@ -474,7 +474,14 @@ function step(dt) {
 // 端末の性能に合わせて画質を自動で下げる
 const perf = { acc: 0, n: 0, warm: 0 };
 const dprFor = (q) => Math.min(devicePixelRatio || 1, [1, 1, 1.5, 2][q]);
-function layout() { view.resize(innerWidth, innerHeight, dprFor(view.quality)); }
+function layout() {
+  view.resize(innerWidth, innerHeight, dprFor(view.quality));
+  // 技名やタップの合図は、縄が通る範囲より下の空きに収める
+  const [top, bottom] = view.ropeSpan();
+  const st = $('hud').style;
+  st.setProperty('--rope-top', `${Math.round(top * innerHeight)}px`);
+  st.setProperty('--rope-bottom', `${Math.round(bottom * innerHeight)}px`);
+}
 function watchPerf(ms) {
   if (ms > 250 || mode === 'pause' || mode === 'replay') return;
   if (perf.warm++ < 30) return;
