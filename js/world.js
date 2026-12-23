@@ -486,10 +486,10 @@ export class World {
       const d = 9 + Math.sqrt(r()) * 46;
       items.push({ x: Math.cos(a) * d, y: -5.2 - r() * 2.4 - d * 0.035, z: Math.sin(a) * d - 6, s: 2.2 + r() * 3 + d * 0.04, v: 0.3 + r() * 0.3, sea: 1, r: r() * 6 });
     }
-    for (let i = 0; i < 12; i++) { // 離陸中に脇を流れ落ちる雲
+    for (let i = 0; i < 12; i++) { // 離陸中に後ろを流れ落ちる雲。手前を横切ると縄が隠れるので必ず奥に置く
       const a = r() * PI * 2;
       const d = 7 + r() * 7;
-      items.push({ x: Math.cos(a) * d, y: 14 + i * 6.5, z: Math.sin(a) * d - 3, s: 1.1 + r() * 1.3, v: 0, sea: 2, r: r() * 6 });
+      items.push({ x: Math.cos(a) * d, y: 14 + i * 6.5, z: -6.5 - Math.abs(Math.sin(a)) * d, s: 1.1 + r() * 1.3, v: 0, sea: 2, r: r() * 6 });
     }
     this.clouds = new THREE.InstancedMesh(geo, this.cloudMat, items.length);
     this.clouds.frustumCulled = false;
